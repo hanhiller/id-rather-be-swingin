@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trophy Fish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="top-nav">
+    <a href="#gallery">The Takes</a>
+    <span class="nav-rule">&#10022;</span>
+    <a href="#flies">Fly Patterns</a>
+    <span class="nav-rule">&#10022;</span>
+    <a href="#locations">Secret Spots</a>
+  </nav>
+
+  <!-- CAST BANNER -->
+  <div class="cast-banner">
+    <img class="cast-silhouette" src="images/cast_silhouette.png" alt="" aria-hidden="true" />
+    <h2 class="banner-title">The Takes</h2>
+  </div>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="trout">Trout</button>
+      <button class="filter-btn" data-filter="salmon">Salmon</button>
+      <button class="filter-btn" data-filter="steelhead">Steelhead</button>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+
+      <article class="card" data-species="trout"
+        data-title="Rainbow Trout"
+        data-size='22"'
+        data-fly="—"
+        data-river="Skagit River"
+        data-year="November 2026"
+        data-img="images/fish_used/Skagit_Rainbow.jpeg">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View Rainbow Trout" data-pos="left">
+          <img src="images/fish_used/Skagit_Rainbow.jpeg" alt="Rainbow Trout" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Rainbow Trout</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>22&Prime;</td></tr>
+            <tr><td class="meta-label">River</td><td>Skagit River</td></tr>
+            <tr><td class="meta-label">Date</td><td>November 2026</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" data-species="trout"
+        data-title="Bull Trout"
+        data-size='22"'
+        data-fly="—"
+        data-river="Skagit River"
+        data-year="January 2026"
+        data-img="images/fish_used/Bull.jpeg">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View Bull Trout" data-pos="left">
+          <img src="images/fish_used/Bull.jpeg" alt="Bull Trout" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Bull Trout</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>22&Prime;</td></tr>
+            <tr><td class="meta-label">River</td><td>Skagit River</td></tr>
+            <tr><td class="meta-label">Date</td><td>January 2026</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" data-species="salmon"
+        data-title="Coho Salmon"
+        data-size='34" · 14 lbs'
+        data-fly="—"
+        data-river="Skagit River"
+        data-year="September 2025"
+        data-img="images/fish_used/Coho.jpeg">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View Coho Salmon" data-pos="left">
+          <img src="images/fish_used/Coho.jpeg" alt="Coho Salmon" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Coho Salmon</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>34&Prime; &middot; 14 lbs</td></tr>
+            <tr><td class="meta-label">River</td><td>Skagit River</td></tr>
+            <tr><td class="meta-label">Date</td><td>September 2025</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" data-species="salmon"
+        data-title="King Salmon"
+        data-size='29" · 9 lbs'
+        data-fly="—"
+        data-river="Steheiken River"
+        data-year="August 2025"
+        data-img="images/fish_used/King.png">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View King Salmon" data-pos="left">
+          <img src="images/fish_used/King.png" alt="King Salmon" style="object-position: center 70%;" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>King Salmon</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>29&Prime; &middot; 9 lbs</td></tr>
+            <tr><td class="meta-label">River</td><td>Steheiken River</td></tr>
+            <tr><td class="meta-label">Date</td><td>August 2025</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" data-species="steelhead"
+        data-title="Steelhead"
+        data-size='34" · 18 lbs'
+        data-fly="Purple Marabou"
+        data-river="Skagit River"
+        data-year="January 2025"
+        data-img="images/fish_used/Steelhead.jpeg">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View Steelhead" data-pos="left">
+          <img src="images/fish_used/Steelhead.jpeg" alt="Steelhead" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Steelhead</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>34&Prime; &middot; 18 lbs</td></tr>
+            <tr><td class="meta-label">Fly</td><td>Purple Marabou</td></tr>
+            <tr><td class="meta-label">River</td><td>Skagit River</td></tr>
+            <tr><td class="meta-label">Date</td><td>January 2025</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" data-species="steelhead"
+        data-title="First Steelhead"
+        data-size='31" · 10 lbs'
+        data-fly="Purple Marabou"
+        data-river="Skagit River"
+        data-year="December 2024"
+        data-img="images/fish_used/First_Steelhead.jpeg">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View First Steelhead" data-pos="left">
+          <img src="images/fish_used/First_Steelhead.jpeg" alt="First Steelhead" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>First Steelhead</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>31&Prime; &middot; 10 lbs</td></tr>
+            <tr><td class="meta-label">Fly</td><td>Purple Marabou</td></tr>
+            <tr><td class="meta-label">River</td><td>Skagit River</td></tr>
+            <tr><td class="meta-label">Date</td><td>December 2024</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" data-species="trout"
+        data-title="Brown Trout"
+        data-size='20"'
+        data-fly="Black Woolly Bugger"
+        data-river="Middle Fork American River"
+        data-year="November 2024"
+        data-img="images/fish_used/Brown.PNG">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View Brown Trout" data-pos="left">
+          <img src="images/fish_used/Brown.PNG" alt="Brown Trout" style="object-position: center 70%;" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Brown Trout</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>20&Prime;</td></tr>
+            <tr><td class="meta-label">Fly</td><td>Black Woolly Bugger</td></tr>
+            <tr><td class="meta-label">River</td><td>Middle Fork American River</td></tr>
+            <tr><td class="meta-label">Date</td><td>November 2024</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" data-species="trout"
+        data-title="Cutthroat Trout"
+        data-size='24"'
+        data-fly="—"
+        data-river="West Oval Lake"
+        data-year="September 2022"
+        data-img="images/fish_used/Cutthroat.jpeg">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View Cutthroat Trout" data-pos="left">
+          <img src="images/fish_used/Cutthroat.jpeg" alt="Cutthroat Trout" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Cutthroat Trout</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>24&Prime;</td></tr>
+            <tr><td class="meta-label">River</td><td>West Oval Lake</td></tr>
+            <tr><td class="meta-label">Date</td><td>September 2022</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" data-species="trout"
+        data-title="Rainbow Trout"
+        data-size='21.5"'
+        data-fly="—"
+        data-river="Crater Lake"
+        data-year="July 2021"
+        data-img="images/fish_used/Crater_Lake_Rainbow.jpeg">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View Rainbow Trout" data-pos="left">
+          <img src="images/fish_used/Crater_Lake_Rainbow.jpeg" alt="Rainbow Trout, Crater Lake" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Rainbow Trout</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>21.5&Prime;</td></tr>
+            <tr><td class="meta-label">River</td><td>Crater Lake</td></tr>
+            <tr><td class="meta-label">Date</td><td>July 2021</td></tr>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" data-species="trout"
+        data-title="Rainbow Trout"
+        data-size='20"'
+        data-fly="Elk-haired Humpy"
+        data-river="Diablo Lake"
+        data-year="July 2005"
+        data-img="images/fish_used/Diablo_Rainbow.jpg">
+        <div class="card-img-wrap" tabindex="0" role="button" aria-label="View Rainbow Trout, Diablo Lake" data-pos="top">
+          <img src="images/fish_used/Diablo_Rainbow.jpg" alt="Rainbow Trout, Diablo Lake" style="object-position: center 90%;" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Rainbow Trout</h3>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Size</td><td>20&Prime;</td></tr>
+            <tr><td class="meta-label">Fly</td><td>Elk-haired Humpy</td></tr>
+            <tr><td class="meta-label">River</td><td>Diablo Lake</td></tr>
+            <tr><td class="meta-label">Date</td><td>July 2005</td></tr>
+          </table>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="page-rule"></div>
+
+  <!-- ON THE WATER — cycles through PHOTO_STRIP_IMAGES in app.js; add new
+       photos there and they'll join the rotation automatically. -->
+  <section id="action" class="strip-section">
+    <div class="strip-grid">
+      <div class="strip-img-wrap" tabindex="0" role="button" aria-label="View photo, standing in the Skagit River">
+        <img class="strip-img active" src="images/photo_strip/Skagit_swing.jpeg" alt="Standing in the Skagit River, swinging a fly" />
+        <div class="card-overlay"><span>View</span></div>
+      </div>
+      <div class="strip-img-wrap" tabindex="0" role="button" aria-label="View photo, walking the riverbank in winter">
+        <img class="strip-img active" src="images/photo_strip/Skagit_winter.jpeg" alt="Walking the riverbank in winter" />
+        <div class="card-overlay"><span>View</span></div>
+      </div>
+      <div class="strip-img-wrap" tabindex="0" role="button" aria-label="View photo, tailing a steelhead">
+        <img class="strip-img active" src="images/photo_strip/Steel_Tail.jpeg" alt="Tailing a steelhead" />
+        <div class="card-overlay"><span>View</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-rule"></div>
+
+  <!-- FLY PATTERNS -->
+  <section id="flies">
+    <div class="section-head">
+      <h2>Fly Patterns</h2>
+      <p class="section-sub">Originals &amp; favourites from the vise</p>
+    </div>
+
+    <div class="fly-grid">
+
+      <article class="fly-card">
+        <div class="fly-img-wrap" tabindex="0" role="button" aria-label="View fly pattern">
+          <img src="images/fly1.jpg" alt="Elk Hair Caddis" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="fly-body">
+          <h3>Elk Hair Caddis</h3>
+          <p class="fly-target">Dry fly &mdash; Trout</p>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Hook</td><td>#12–18 dry</td></tr>
+            <tr><td class="meta-label">Body</td><td>Hare's ear dubbing</td></tr>
+            <tr><td class="meta-label">Rib</td><td>Fine gold wire</td></tr>
+            <tr><td class="meta-label">Wing</td><td>Elk hair, natural</td></tr>
+            <tr><td class="meta-label">Hackle</td><td>Brown, palmered</td></tr>
+          </table>
+          <p class="fly-notes">[Add notes on when and where this pattern shines]</p>
+        </div>
+      </article>
+
+      <article class="fly-card">
+        <div class="fly-img-wrap" tabindex="0" role="button" aria-label="View fly pattern">
+          <img src="images/fly2.jpg" alt="Purple Peril" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="fly-body">
+          <h3>Purple Peril</h3>
+          <p class="fly-target">Wet fly &mdash; Steelhead</p>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Hook</td><td>#4–8 wet</td></tr>
+            <tr><td class="meta-label">Tag</td><td>Silver tinsel</td></tr>
+            <tr><td class="meta-label">Body</td><td>Purple floss</td></tr>
+            <tr><td class="meta-label">Rib</td><td>Silver oval tinsel</td></tr>
+            <tr><td class="meta-label">Wing</td><td>Fox squirrel</td></tr>
+            <tr><td class="meta-label">Hackle</td><td>Purple, collar</td></tr>
+          </table>
+          <p class="fly-notes">[Add notes on when and where this pattern shines]</p>
+        </div>
+      </article>
+
+      <article class="fly-card">
+        <div class="fly-img-wrap" tabindex="0" role="button" aria-label="View fly pattern">
+          <img src="images/fly3.jpg" alt="Intruder" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="fly-body">
+          <h3>Intruder</h3>
+          <p class="fly-target">Streamer &mdash; Salmon &amp; Steelhead</p>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Hook</td><td>#2/0–4/0 trailer</td></tr>
+            <tr><td class="meta-label">Body</td><td>Black &amp; orange marabou</td></tr>
+            <tr><td class="meta-label">Flash</td><td>Krystal Flash, blue</td></tr>
+            <tr><td class="meta-label">Hackle</td><td>Spey hackle, mixed</td></tr>
+            <tr><td class="meta-label">Eyes</td><td>Dumbell, painted</td></tr>
+          </table>
+          <p class="fly-notes">[Add notes on when and where this pattern shines]</p>
+        </div>
+      </article>
+
+      <article class="fly-card">
+        <div class="fly-img-wrap" tabindex="0" role="button" aria-label="View fly pattern">
+          <img src="images/fly4.jpg" alt="Skunk" />
+          <div class="card-overlay"><span>View</span></div>
+        </div>
+        <div class="fly-body">
+          <h3>Skunk</h3>
+          <p class="fly-target">Wet fly &mdash; Steelhead</p>
+          <table class="fish-meta">
+            <tr><td class="meta-label">Hook</td><td>#2–8 wet</td></tr>
+            <tr><td class="meta-label">Tag</td><td>Silver oval tinsel</td></tr>
+            <tr><td class="meta-label">Tail</td><td>Red hackle fibers</td></tr>
+            <tr><td class="meta-label">Body</td><td>Black chenille</td></tr>
+            <tr><td class="meta-label">Wing</td><td>White calf tail</td></tr>
+            <tr><td class="meta-label">Hackle</td><td>Black, collar</td></tr>
+          </table>
+          <p class="fly-notes">[Add notes on when and where this pattern shines]</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="page-rule"></div>
+
+  <!-- LOCATIONS (password-gated) -->
+  <section id="locations">
+    <div class="section-head">
+      <h2>Secret Spots</h2>
+      <p class="section-sub">Shared only with trusted friends</p>
+    </div>
+
+    <div id="lock-screen">
+      <div class="lock-card">
+        <form id="pw-form" onsubmit="checkPassword(event)">
+          <input type="password" id="pw-input" placeholder="Password" autocomplete="current-password" />
+          <button type="submit">Enter</button>
+        </form>
+        <p class="pw-error" id="pw-error" style="display:none;">Wrong password &mdash; try again.</p>
+      </div>
+    </div>
+
+    <div id="locations-content" style="display:none;">
+      <div id="secret-map"></div>
+
+      <details id="unmapped-details" class="unmapped-details">
+        <summary></summary>
+        <ul id="unmapped-list" class="unmapped-list"></ul>
+      </details>
+
+      <div style="text-align:center; margin-top:2rem;">
+        <button class="lock-btn" onclick="lockLocations()">Lock</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>All fish released with care &middot; All flies tied by hand</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Fish photo viewer" style="display:none;">
+    <button class="lb-close" id="lb-close" aria-label="Close">&times;</button>
+    <button class="lb-arrow lb-prev" id="lb-prev" aria-label="Previous">&#8592;</button>
+    <button class="lb-arrow lb-next" id="lb-next" aria-label="Next">&#8594;</button>
+    <div class="lb-inner">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-caption">
+        <h3 id="lb-title"></h3>
+        <p id="lb-details"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="secret_spots_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
