@@ -93,7 +93,7 @@ function applyFlyMeta(meta) {
 }
 
 // ── Password ──────────────────────────────────────────────
-const LOCATIONS_PASSWORD = "flyfish";
+const LOCATIONS_PASSWORD = "cosmo453";
 
 function checkPassword(e) {
   e.preventDefault();
