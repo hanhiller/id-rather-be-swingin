@@ -357,15 +357,24 @@ section {
 
 .fly-img-wrap {
   position: relative;
-  height: 190px;
+  aspect-ratio: 16 / 9;
   background: linear-gradient(160deg, #1a2614 0%, #2a1e0e 100%);
   overflow: hidden;
   cursor: pointer;
 }
 
+.fly-img-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: var(--fly-bg) center / cover no-repeat;
+  filter: blur(14px) brightness(.85);
+}
+
 .fly-img-wrap img {
+  position: relative;
   width: 100%; height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   transition: transform .35s;
 }

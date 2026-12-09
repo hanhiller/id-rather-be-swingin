@@ -320,17 +320,18 @@ document.querySelectorAll(".strip-img-wrap").forEach(wrap => {
 // ── Photo strip cycling ───────────────────────────────────
 // The strip always shows 3 photos at once. To add more photos to the
 // rotation, just add them here (and drop the file in images/photo_strip/) —
-// nothing else needs to change.
+// nothing else needs to change. Add `pos` (a CSS object-position) to
+// reframe a photo whose subject would otherwise be cropped out.
 const PHOTO_STRIP_IMAGES = [
   { src: "images/photo_strip/Skagit_swing.jpeg",       alt: "Standing in the Skagit River, swinging a fly" },
   { src: "images/photo_strip/Skagit_winter.jpeg",      alt: "Walking the riverbank in winter" },
   { src: "images/photo_strip/Steel_Tail.jpeg",         alt: "Tailing a steelhead" },
   { src: "images/photo_strip/Flathead_float.jpeg",     alt: "Floating the Flathead, rod rigged" },
-  { src: "images/photo_strip/Skagit_Dolly.jpeg",       alt: "Releasing a Dolly Varden on the Skagit" },
+  { src: "images/photo_strip/Skagit_Dolly.jpeg",       alt: "Releasing a Dolly Varden on the Skagit", pos: "center 85%" },
   { src: "images/photo_strip/Skagit_cast.JPG",         alt: "Swinging flies on the Skagit" },
   { src: "images/photo_strip/Stonefly_threeway.jpeg",  alt: "A stonefly hatch along the river" },
   { src: "images/photo_strip/Lincod.jpeg",             alt: "A lingcod, caught offshore" },
-  { src: "images/photo_strip/McCloud_redband.jpeg",    alt: "A McCloud River redband trout" },
+  { src: "images/photo_strip/McCloud_redband.jpeg",    alt: "A McCloud River redband trout", pos: "center 85%" },
 ];
 
 (function initPhotoStripCycle() {
@@ -370,6 +371,7 @@ const PHOTO_STRIP_IMAGES = [
       outgoing.classList.remove("active");
       layer.showingFront = !layer.showingFront;
     };
+    incoming.style.objectPosition = photo.pos || "";
     incoming.src = photo.src;
     incoming.alt = photo.alt;
   }
@@ -381,6 +383,12 @@ const PHOTO_STRIP_IMAGES = [
     turn = (turn + 1) % slots.length;
   }, STAGGER_MS);
 })();
+
+// Fly photos are shown whole (object-fit: contain); fill the leftover
+// space with a blurred copy of the same photo instead of flat bars.
+document.querySelectorAll(".fly-img-wrap img").forEach(img => {
+  img.closest(".fly-img-wrap").style.setProperty("--fly-bg", `url("${img.getAttribute("src")}")`);
+});
 
 document.querySelectorAll(".fly-img-wrap").forEach(wrap => {
   const fishCount  = document.querySelectorAll(".card:not(.hidden) .card-img-wrap").length;
