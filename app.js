@@ -229,6 +229,14 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
   });
 });
 
+// Images on the page are small thumbnails (images/thumbs/…); the lightbox
+// shows the thumbnail instantly, then swaps in the full-size photo once it
+// has downloaded. A thumbnail's full-size source is in data-full (or the
+// fish card's data-img).
+function thumbFor(src) {
+  return src.replace("images/", "images/thumbs/").replace(/\.\w+$/, ".jpg");
+}
+
 // ── Lightbox ──────────────────────────────────────────────
 const lightbox  = document.getElementById("lightbox");
 const lbImg     = document.getElementById("lb-img");
@@ -240,9 +248,11 @@ function getLightboxItems() {
 
   document.querySelectorAll(".card:not(.hidden) .card-img-wrap").forEach(wrap => {
     const card = wrap.closest(".card");
+    const img  = wrap.querySelector("img");
     items.push({
-      src:     card.dataset.img || wrap.querySelector("img")?.src || "",
-      alt:     wrap.querySelector("img")?.alt || "",
+      src:     card.dataset.img || img?.src || "",
+      thumb:   img?.src || "",
+      alt:     img?.alt || "",
       title:   card.dataset.title || "",
       details: [card.dataset.size, card.dataset.fly, card.dataset.river, card.dataset.year]
                  .filter(Boolean).join("  ·  ")
@@ -252,7 +262,8 @@ function getLightboxItems() {
   document.querySelectorAll(".strip-img-wrap").forEach(wrap => {
     const activeImg = wrap.querySelector("img.strip-img.active") || wrap.querySelector("img");
     items.push({
-      src:     activeImg?.src || "",
+      src:     activeImg?.dataset.full || activeImg?.src || "",
+      thumb:   activeImg?.src || "",
       alt:     activeImg?.alt || "",
       title:   activeImg?.alt || "",
       details: ""
@@ -261,9 +272,11 @@ function getLightboxItems() {
 
   document.querySelectorAll(".fly-img-wrap").forEach(wrap => {
     const card = wrap.closest(".fly-card");
+    const img  = wrap.querySelector("img");
     items.push({
-      src:     wrap.querySelector("img")?.src || "",
-      alt:     wrap.querySelector("img")?.alt || "",
+      src:     img?.dataset.full || img?.src || "",
+      thumb:   img?.src || "",
+      alt:     img?.alt || "",
       title:   card.querySelector("h3")?.textContent || "",
       details: card.querySelector(".fly-target")?.textContent || ""
     });
@@ -292,8 +305,13 @@ function closeLightbox() {
 function showItem(i) {
   const item = currentItems[i];
   if (!item) return;
-  lbImg.src = item.src;
+  lbImg.src = item.thumb || item.src;
   lbImg.alt = item.alt;
+  if (item.thumb && item.src !== item.thumb) {
+    const full = new Image();
+    full.onload = () => { if (currentItems[currentIndex] === item) lbImg.src = item.src; };
+    full.src = item.src;
+  }
   lbTitle.textContent   = item.title;
   lbDetails.textContent = item.details;
   document.getElementById("lb-prev").style.visibility = i > 0 ? "visible" : "hidden";
@@ -372,7 +390,8 @@ const PHOTO_STRIP_IMAGES = [
       layer.showingFront = !layer.showingFront;
     };
     incoming.style.objectPosition = photo.pos || "";
-    incoming.src = photo.src;
+    incoming.dataset.full = photo.src;
+    incoming.src = thumbFor(photo.src);
     incoming.alt = photo.alt;
   }
 
