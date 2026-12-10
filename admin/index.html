@@ -4,11 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
+  <!-- "Sign In with GitHub" needs a separate OAuth login service, which this
+       site doesn't have, so it can only fail. Hide it and leave "Sign In
+       Using Access Token" (see README.md for making a token). -->
+  <style>button[data-label^="Sign In with"] { display: none !important; }</style>
   <title>Editor · I'd Rather be Swingin'</title>
 </head>
 <body>
   <!-- Sveltia CMS: a form editor for the lists in content/. Settings and the
        forms themselves are in config.yml next to this file. -->
-  <script src="https://unpkg.com/@sveltia/cms@0/dist/sveltia-cms.js"></script>
+  <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
 </body>
 </html>
