@@ -1,5 +1,5 @@
 // ── Password ──────────────────────────────────────────────
-const LOCATIONS_PASSWORD = "cosmo453";
+const LOCATIONS_PASSWORD = "scoobydooby";
 
 function checkPassword(e) {
   e.preventDefault();
