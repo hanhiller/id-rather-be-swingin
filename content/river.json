@@ -1,0 +1,74 @@
+{
+  "photos": [
+    {
+      "photo": "images/photo_strip/Skagit_swing.jpeg",
+      "caption": "Standing in the Skagit River, swinging a fly",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/Skagit_winter.jpeg",
+      "caption": "Walking the riverbank in winter",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/Steel_Tail.jpeg",
+      "caption": "Tailing a steelhead",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/Flathead_float.jpeg",
+      "caption": "Floating the Flathead, rod rigged",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/Skagit_Dolly.jpeg",
+      "caption": "Releasing a Dolly Varden on the Skagit",
+      "focus": "center 85%"
+    },
+    {
+      "photo": "images/photo_strip/Skagit_cast.JPG",
+      "caption": "Swinging flies on the Skagit",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/Stonefly_threeway.jpeg",
+      "caption": "A stonefly hatch along the river",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/Lincod.jpeg",
+      "caption": "A lingcod, caught offshore",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/McCloud_redband.jpeg",
+      "caption": "A McCloud River redband trout",
+      "focus": "center 85%"
+    },
+    {
+      "photo": "images/photo_strip/A Rainbow in Spawing Grounds.jpeg",
+      "caption": "A rainbow in spawning grounds",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/A River Scene.jpeg",
+      "caption": "A river scene",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/Deschutes fish got away before I could take it's picture.JPG",
+      "caption": "Deschutes: the fish got away before I could take its picture",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/The Three Stooges.jpeg",
+      "caption": "The Three Stooges",
+      "focus": "center"
+    },
+    {
+      "photo": "images/photo_strip/The Upper.jpeg",
+      "caption": "The Upper",
+      "focus": "center"
+    }
+  ]
+}

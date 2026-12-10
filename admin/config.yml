@@ -1,0 +1,167 @@
+# Form editor (Sveltia CMS) for the site's content lists.
+# Every save is a commit to GitHub; the site rebuilds itself ~2 minutes later.
+backend:
+  name: github
+  repo: hanhiller/id-rather-be-swingin
+  branch: main
+  commit_messages:
+    update: "Update {{collection}} via editor"
+    uploadMedia: "Upload {{path}} via editor"
+    deleteMedia: "Delete {{path}} via editor"
+
+site_url: https://hanhiller.github.io/id-rather-be-swingin/
+display_url: https://hanhiller.github.io/id-rather-be-swingin/
+media_folder: images/uploads
+public_folder: images/uploads
+
+collections:
+  - name: fish
+    label: Fish
+    description: The catches at the top of the page. Drag to reorder; the first ones show first.
+    editor: { preview: false }
+    files:
+      - name: fish
+        label: Fish
+        file: content/fish.json
+        fields:
+          - name: fish
+            label: Fish
+            label_singular: fish
+            widget: list
+            add_to_top: true
+            summary: "{{fields.name}} · {{fields.river}} · {{fields.date}}"
+            fields:
+              - { name: name, label: Name, hint: "e.g. Rainbow Trout, First Steelhead" }
+              - name: type
+                label: Filter group
+                hint: Which filter button on the page shows this fish.
+                widget: select
+                default: trout
+                options:
+                  - { label: Trout, value: trout }
+                  - { label: Salmon, value: salmon }
+                  - { label: Steelhead, value: steelhead }
+                  - { label: Other (shows under All only), value: other }
+              - name: photo
+                label: Photo
+                widget: image
+                hint: iPhone (HEIC) photos are fine; they're converted automatically.
+                media_folder: /images/fish_used
+                public_folder: images/fish_used
+              - { name: size, label: Size, required: false, hint: 'e.g. 34" · 18 lbs' }
+              - { name: fly, label: Fly, required: false }
+              - { name: river, label: River or lake, required: false }
+              - { name: date, label: Date, required: false, hint: "e.g. January 2026" }
+              - &focus
+                name: focus
+                label: Framing
+                hint: Which part of the photo to keep in view on the page (the full photo always shows when clicked).
+                widget: select
+                required: false
+                default: center
+                options:
+                  - { label: Middle, value: center }
+                  - { label: Top, value: center top }
+                  - { label: Upper, value: center 30% }
+                  - { label: Lower, value: center 70% }
+                  - { label: Bottom, value: center 90% }
+                  - { label: Left, value: left center }
+                  - { label: Right, value: right center }
+
+  - name: flies
+    label: Fly Patterns
+    description: Fly recipes. Leave any part blank to hide that row.
+    editor: { preview: false }
+    files:
+      - name: flies
+        label: Fly Patterns
+        file: content/flies.json
+        fields:
+          - name: flies
+            label: Flies
+            label_singular: fly
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name }
+              - { name: type, label: Type, required: false, hint: "e.g. Spey fly — Steelhead" }
+              - name: photo
+                label: Photo
+                widget: image
+                media_folder: /images/flies/web
+                public_folder: images/flies/web
+              - { name: hook, label: Hook, required: false }
+              - { name: tag, label: Tag, required: false }
+              - { name: butt, label: Butt, required: false }
+              - { name: tail, label: Tail, required: false }
+              - { name: body, label: Body, required: false }
+              - { name: rib, label: Rib, required: false }
+              - { name: hackle, label: Hackle, required: false }
+              - { name: collar, label: Collar, required: false }
+              - { name: throat, label: Throat, required: false }
+              - { name: wing, label: Wing, required: false }
+              - { name: eyes, label: Eyes, required: false }
+              - { name: head, label: Head, required: false }
+              - name: notes
+                label: Notes
+                widget: text
+                required: false
+                hint: Put *stars* around a book title to show it in italics.
+
+  - name: river
+    label: River Photos
+    description: >-
+      The rotating photo strip. Photos uploaded straight into the
+      images/photo_strip folder on GitHub join automatically, captioned from
+      their file name; add them here only to change the caption, order or framing.
+    editor: { preview: false }
+    files:
+      - name: river
+        label: River Photos
+        file: content/river.json
+        fields:
+          - name: photos
+            label: Photos
+            label_singular: photo
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - name: photo
+                label: Photo
+                widget: image
+                media_folder: /images/photo_strip
+                public_folder: images/photo_strip
+              - { name: caption, label: Caption, required: false }
+              - *focus
+
+  - name: spots
+    label: Secret Spots
+    description: >-
+      Spots added here join the ones from the Google Maps export
+      (secret_spot_list.csv). Paste a Google Maps link to a dropped pin, or
+      type the latitude and longitude.
+    editor: { preview: false }
+    files:
+      - name: spots
+        label: Secret Spots
+        file: content/spots.json
+        fields:
+          - name: spots
+            label: Spots
+            label_singular: spot
+            widget: list
+            add_to_top: true
+            summary: "{{fields.name}} {{fields.note}}"
+            fields:
+              - { name: name, label: Name, required: false }
+              - { name: note, label: Note, widget: text, required: false }
+              - name: link
+                label: Google Maps link
+                required: false
+                hint: >-
+                  In Google Maps, drop a pin, tap Share, and paste the link (short
+                  maps.app.goo.gl links work too). Links to a named place (a
+                  business, park…) may not carry a location; if the spot doesn't
+                  show on the map, fill in latitude and longitude.
+              - { name: lat, label: Latitude, widget: number, value_type: float, required: false, hint: "e.g. 48.4793" }
+              - { name: lng, label: Longitude, widget: number, value_type: float, required: false, hint: "e.g. -121.6390 (negative in the US)" }

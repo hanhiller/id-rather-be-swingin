@@ -1,0 +1,104 @@
+{
+  "fish": [
+    {
+      "name": "Rainbow Trout",
+      "type": "trout",
+      "photo": "images/fish_used/Skagit_Rainbow.jpeg",
+      "size": "22\"",
+      "fly": "",
+      "river": "Skagit River",
+      "date": "November 2025",
+      "focus": "left center"
+    },
+    {
+      "name": "Bull Trout",
+      "type": "trout",
+      "photo": "images/fish_used/Bull.jpeg",
+      "size": "22\"",
+      "fly": "",
+      "river": "Skagit River",
+      "date": "January 2026",
+      "focus": "left center"
+    },
+    {
+      "name": "Coho Salmon",
+      "type": "salmon",
+      "photo": "images/fish_used/Coho.jpeg",
+      "size": "34\" · 14 lbs",
+      "fly": "",
+      "river": "Skagit River",
+      "date": "September 2025",
+      "focus": "left center"
+    },
+    {
+      "name": "King Salmon",
+      "type": "salmon",
+      "photo": "images/fish_used/King.png",
+      "size": "29\" · 9 lbs",
+      "fly": "",
+      "river": "Steheiken River",
+      "date": "August 2025",
+      "focus": "center 70%"
+    },
+    {
+      "name": "Steelhead",
+      "type": "steelhead",
+      "photo": "images/fish_used/Steelhead.jpeg",
+      "size": "34\" · 18 lbs",
+      "fly": "Purple Marabou",
+      "river": "Skagit River",
+      "date": "January 2025",
+      "focus": "left center"
+    },
+    {
+      "name": "First Steelhead",
+      "type": "steelhead",
+      "photo": "images/fish_used/First_Steelhead.jpeg",
+      "size": "31\" · 10 lbs",
+      "fly": "Purple Marabou",
+      "river": "Skagit River",
+      "date": "December 2024",
+      "focus": "left center"
+    },
+    {
+      "name": "Brown Trout",
+      "type": "trout",
+      "photo": "images/fish_used/Brown.PNG",
+      "size": "20\"",
+      "fly": "Black Woolly Bugger",
+      "river": "Middle Fork American River",
+      "date": "November 2024",
+      "focus": "center 70%"
+    },
+    {
+      "name": "Cutthroat Trout",
+      "type": "trout",
+      "photo": "images/fish_used/Cutthroat.jpeg",
+      "size": "24\"",
+      "fly": "",
+      "river": "West Oval Lake",
+      "date": "September 2022",
+      "focus": "left center"
+    },
+    {
+      "name": "Rainbow Trout",
+      "type": "trout",
+      "photo": "images/fish_used/Crater_Lake_Rainbow.jpeg",
+      "size": "21.5\"",
+      "fly": "",
+      "river": "Crater Lake",
+      "date": "July 2021",
+      "focus": "left center"
+    },
+    {
+      "name": "Rainbow Trout",
+      "type": "trout",
+      "photo": "images/fish_used/Diablo_Rainbow.jpg",
+      "size": "20\"",
+      "fly": "Elk-haired Humpy",
+      "river": "Diablo Lake",
+      "date": "July 2005",
+      "focus": "center 90%"
+    }
+  ]
+}

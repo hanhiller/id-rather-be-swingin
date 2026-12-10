@@ -1,0 +1,108 @@
+{
+  "flies": [
+    {
+      "name": "Silver Heron (variation)",
+      "type": "Spey fly — Steelhead",
+      "photo": "images/flies/web/silver_heron_1.jpg",
+      "hook": "Aqua Talon Kingfisher steelhead #3, 5, 7",
+      "body": "Yellow & black thread",
+      "rib": "Thin silver tinsel & wire",
+      "hackle": "Anything, wrapped or loose, then sparse marabou",
+      "throat": "Guinea hackle",
+      "wing": "Bronze mallard, large, under & over wings",
+      "head": "Black",
+      "notes": "This one has loose marabou fibers. The fly pictured produced a large native steelhead on the Skagit right after the photo was taken."
+    },
+    {
+      "name": "Name Unknown",
+      "type": "Spey fly — Steelhead",
+      "photo": "images/flies/web/unknown_2.jpg",
+      "hook": "Aqua Talon Kingfisher steelhead #3, 5, 7, or Alec Jackson #1.5, 2",
+      "butt": "Wire or flat tinsel",
+      "body": "Yellow floss, then purple sparkle dubbing",
+      "rib": "Flat silver tinsel, wire wrapped in reverse over the hackle",
+      "hackle": "Iridescent schlappen, or heron-like Whiting spey hackle",
+      "throat": "Teal flank, gadwall or pintail",
+      "wing": "Turkey",
+      "head": "Red",
+      "notes": ""
+    },
+    {
+      "name": "Silver Heron (variation)",
+      "type": "Spey fly — Steelhead",
+      "photo": "images/flies/web/silver_heron_3.jpg",
+      "hook": "Aqua Talon Kingfisher steelhead #3, 5, 7",
+      "butt": "Metal wire (from the rib)",
+      "body": "Yellow & black thread",
+      "rib": "Thin flat silver tinsel & wire (from the butt wrap)",
+      "hackle": "Gray spey hackle from Whiting Farms or equivalent; can also add some long loose fibers",
+      "throat": "Guinea hackle, or pintail, gadwall, teal flank",
+      "wing": "Bronze mallard, large, under & over wings",
+      "head": "Black",
+      "notes": "In this version both ribs wrap with the hackle direction. The hackle starts where the body changes color, or farther up. For a stronger hackle, wrap the wire the opposite way."
+    },
+    {
+      "name": "Purple King",
+      "type": "Spey fly — Steelhead",
+      "photo": "images/flies/web/purple_king.jpg",
+      "hook": "Aqua Talon Kingfisher steelhead #3, 5, 7",
+      "body": "Lagartun French silk floss, purple",
+      "rib": "Flat silver tinsel & wire",
+      "hackle": "Pheasant rump (large) or large iridescent schlappen",
+      "throat": "Teal flank or gadwall",
+      "wing": "Bronze mallard, large, under & over wings",
+      "head": "Black thread",
+      "notes": "In this version both ribs wrap with the hackle direction. The body can be wool thread or dubbing. Wrap the wire opposite the hackle for strength. For the difference between ‘Kings’ and ‘Riachs’, see chapter 3 of *Spey Flies & Dee Flies: Their History & Construction* by John Shewey."
+    },
+    {
+      "name": "Orange Heron (variation of Silver Heron)",
+      "type": "Spey fly — Steelhead",
+      "photo": "images/flies/web/orange_heron_5.jpg",
+      "hook": "Aqua Talon Kingfisher steelhead #3, 5, 7",
+      "tail": "White, anything",
+      "body": "Uni-Thread orange, 1 ply, with purple dubbing",
+      "rib": "Uni-French oval silver, medium, & wire",
+      "hackle": "Iridescent schlappen or similar",
+      "throat": "Teal flank, gadwall or pintail",
+      "wing": "Bronze mallard, large, under & over wings",
+      "head": "Black thread",
+      "notes": "This variation has a tail, one wrapped rib that also forms the butt, and a wire rib wrapped opposite the hackle. Also has a dubbed body section in purple."
+    },
+    {
+      "name": "Blue King",
+      "type": "Spey fly — Steelhead",
+      "photo": "images/flies/web/blue_king.jpg",
+      "hook": "Alec Jackson #1.5, 2",
+      "body": "Lagartun French silk, blue",
+      "rib": "Oval gold French tinsel",
+      "hackle": "Large iridescent schlappen",
+      "throat": "Teal flank, gadwall or pintail",
+      "wing": "Bronze mallard, large, under & over wings",
+      "notes": "In this version the wire rib is wrapped opposite the hackle for strength. The body can be wool thread or dubbing. The hackle can be iridescent schlappen or large pheasant rump. For the difference between ‘Kings’ and ‘Riachs’, see chapter 3 of *Spey Flies & Dee Flies* by John Shewey."
+    },
+    {
+      "name": "Green Drake Emerger (Pullover)",
+      "type": "Emerger — Trout",
+      "photo": "images/flies/web/green_drake_emerger.jpg",
+      "hook": "#14, 16, 18",
+      "tail": "Gold mallard flank or other",
+      "body": "Turkey biot, spun on with the rib up",
+      "hackle": "Half grizzly saddle, olive (Hareline or bugger pack), or olive Whiting, spun and folded over",
+      "head": "Green",
+      "notes": "A variation of this has a white parachute. See the YouTube videos “hackle stacker emerger” or “green drake pullover.”"
+    },
+    {
+      "name": "Orange Heron (variation of Silver Heron)",
+      "type": "Spey fly — Steelhead",
+      "photo": "images/flies/web/orange_heron_8.jpg",
+      "hook": "Aqua Talon Kingfisher steelhead #3, 5, 7",
+      "body": "Uni-Thread rust, 1 ply, or orange French silk floss",
+      "rib": "Uni-French oval silver, medium, and wire",
+      "hackle": "Gray spey hackle from Whiting Farms or equivalent",
+      "throat": "Guinea hackle",
+      "wing": "Bronze mallard, large, under & over wings",
+      "head": "UTC Ultra Thread 70, burnt orange",
+      "notes": "The hackle and wire start midway. The wire is wrapped opposite the hackle and rib."
+    }
+  ]
+}

@@ -1,97 +1,3 @@
-function applyFishMeta(meta) {
-  document.querySelectorAll(".card").forEach(card => {
-    const imgEl = card.querySelector("img");
-    if (!imgEl) return;
-    const filename = imgEl.src.split("/").pop();
-    const m = meta[filename];
-    if (!m) return;
-
-    if (m.title) {
-      card.dataset.title = m.title;
-      const h3 = card.querySelector("h3");
-      if (h3) h3.textContent = m.title;
-    }
-    if (m.species) {
-      card.dataset.species = m.species;
-      const badge = card.querySelector(".species-badge");
-      if (badge) {
-        badge.className = "species-badge " + m.species;
-        badge.textContent = m.species.charAt(0).toUpperCase() + m.species.slice(1);
-      }
-    }
-
-    card.dataset.img   = imgEl.src;
-    card.dataset.size  = m.size  || "";
-    card.dataset.fly   = m.fly   || "";
-    card.dataset.river = m.river || "";
-    card.dataset.year  = m.year  || "";
-
-    const rows = card.querySelectorAll(".fish-meta tr");
-    const fields = [
-      { label: "Size",  val: m.size  },
-      { label: "Fly",   val: m.fly   },
-      { label: "River", val: m.river },
-      { label: "Year",  val: m.year  },
-    ];
-    rows.forEach((row, i) => {
-      if (!fields[i]) return;
-      const cells = row.querySelectorAll("td");
-      if (cells[0]) cells[0].textContent = fields[i].label;
-      if (cells[1]) cells[1].textContent = fields[i].val || "";
-    });
-
-    // Append a notes row if notes provided
-    if (m.notes) {
-      const table = card.querySelector(".fish-meta");
-      if (table) {
-        const existing = table.querySelector(".notes-row");
-        if (existing) existing.remove();
-        const tr = document.createElement("tr");
-        tr.className = "notes-row";
-        tr.innerHTML = `<td class="meta-label">Notes</td><td>${m.notes}</td>`;
-        table.appendChild(tr);
-      }
-    }
-  });
-}
-
-function applyFlyMeta(meta) {
-  document.querySelectorAll(".fly-card").forEach(card => {
-    const imgEl = card.querySelector("img");
-    if (!imgEl) return;
-    const filename = imgEl.src.split("/").pop();
-    const m = meta[filename];
-    if (!m) return;
-
-    if (m.title) {
-      const h3 = card.querySelector("h3");
-      if (h3) h3.textContent = m.title;
-    }
-    if (m.target) {
-      const t = card.querySelector(".fly-target");
-      if (t) t.textContent = m.target;
-    }
-    if (m.notes) {
-      const n = card.querySelector(".fly-notes");
-      if (n) n.textContent = m.notes;
-    }
-
-    // Rebuild the materials table from whatever keys are present
-    const materialKeys = ["hook", "body", "rib", "tail", "wing", "hackle", "thread"];
-    const table = card.querySelector(".fish-meta");
-    if (table) {
-      table.innerHTML = "";
-      materialKeys.forEach(key => {
-        if (!m[key]) return;
-        const tr = document.createElement("tr");
-        const label = key.charAt(0).toUpperCase() + key.slice(1);
-        tr.innerHTML = `<td class="meta-label">${label}</td><td>${m[key]}</td>`;
-        table.appendChild(tr);
-      });
-    }
-  });
-}
-
 // ── Password ──────────────────────────────────────────────
 const LOCATIONS_PASSWORD = "cosmo453";
 
@@ -217,6 +123,142 @@ function renderUnmappedList() {
   list.dataset.rendered = "true";
 }
 
+// ── Content ───────────────────────────────────────────────
+// Fish, flies and river photos come from content.json, which
+// scripts/build.py makes from the lists in content/ (edited by hand or with
+// the form editor at /admin). Each photo has a small `thumb` for the page;
+// the full-size `photo` only loads when someone opens it in the lightbox.
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === "") continue;
+    if (k === "class") node.className = v;
+    else if (k === "style") node.style.cssText = v;
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) if (c != null) node.append(c);
+  return node;
+}
+
+function overlay() {
+  return el("div", { class: "card-overlay" }, el("span", {}, "View"));
+}
+
+// Label/value rows; rows with no value are left out.
+function metaTable(rows) {
+  const table = el("table", { class: "fish-meta" });
+  rows.forEach(([label, value]) => {
+    if (value) table.append(el("tr", {}, el("td", { class: "meta-label" }, label), el("td", {}, value)));
+  });
+  return table;
+}
+
+// Notes allow *italic* (for book titles and the like) and nothing else.
+function notesNode(text) {
+  const p = el("p", { class: "fly-notes" });
+  text.split(/(\*[^*]+\*)/).forEach(part => {
+    p.append(/^\*[^*]+\*$/.test(part) ? el("em", {}, part.slice(1, -1)) : part);
+  });
+  return p;
+}
+
+function fishDetails(f) {
+  return [f.size, f.fly, f.river, f.date].filter(Boolean).join("  ·  ");
+}
+
+function renderFish(list) {
+  const grid = document.getElementById("gallery-grid");
+  list.forEach(f => {
+    const wrap = el("div", { class: "card-img-wrap", tabindex: "0", role: "button", "aria-label": `View ${f.name}` },
+      el("img", { src: f.thumb, alt: f.river ? `${f.name}, ${f.river}` : f.name, loading: "lazy",
+                  style: f.focus ? `object-position: ${f.focus}` : "" }),
+      overlay());
+    wrap.lightboxItem = { src: f.photo, thumb: f.thumb, alt: f.name, title: f.name, details: fishDetails(f) };
+    grid.append(el("article", { class: "card", "data-species": f.type },
+      wrap,
+      el("div", { class: "card-body" },
+        el("h3", {}, f.name),
+        metaTable([["Size", f.size], ["Fly", f.fly], ["River", f.river], ["Date", f.date]]))));
+  });
+}
+
+const FLY_PARTS = ["hook", "tag", "butt", "tail", "body", "rib", "hackle", "collar", "throat", "wing", "eyes", "head"];
+
+function renderFlies(list) {
+  const grid = document.querySelector(".fly-grid");
+  list.forEach(f => {
+    const wrap = el("div", { class: "fly-img-wrap", tabindex: "0", role: "button", "aria-label": `View ${f.name}` },
+      el("img", { src: f.thumb, alt: f.name, loading: "lazy" }),
+      overlay());
+    // Fly photos are shown whole (object-fit: contain); fill the leftover
+    // space with a blurred copy of the same photo instead of flat bars.
+    wrap.style.setProperty("--fly-bg", `url("${f.thumb}")`);
+    wrap.lightboxItem = { src: f.photo, thumb: f.thumb, alt: f.name, title: f.name, details: f.type || "" };
+    grid.append(el("article", { class: "fly-card" },
+      wrap,
+      el("div", { class: "fly-body" },
+        el("h3", {}, f.name),
+        f.type ? el("p", { class: "fly-target" }, f.type) : null,
+        metaTable(FLY_PARTS.map(k => [k[0].toUpperCase() + k.slice(1), f[k]])),
+        f.notes ? notesNode(f.notes) : null)));
+  });
+}
+
+// ── Photo strip ───────────────────────────────────────────
+// Three slots show three different river photos; every 10s the next slot
+// crossfades to the next photo in the list.
+function riverItem(p) {
+  return { src: p.photo, thumb: p.thumb, alt: p.caption || "", title: p.caption || "", details: "" };
+}
+
+function setStripImg(img, p) {
+  img.src = p.thumb;
+  img.alt = p.caption || "";
+  img.style.objectPosition = p.focus || "";
+  img.lightboxItem = riverItem(p);
+}
+
+function renderRiver(list) {
+  const grid = document.querySelector(".strip-grid");
+  const slots = list.slice(0, 3).map(p => {
+    const front = el("img", { class: "strip-img active" });
+    setStripImg(front, p);
+    const wrap = el("div", { class: "strip-img-wrap", tabindex: "0", role: "button", "aria-label": "View photo" },
+      front, overlay());
+    grid.append(wrap);
+    return wrap;
+  });
+  if (list.length <= slots.length) return;
+
+  const STAGGER_MS = 10000;
+  const layers = slots.map(slot => {
+    const front = slot.querySelector("img.strip-img");
+    const back  = el("img", { class: "strip-img" });
+    front.after(back);
+    return { front, back, showingFront: true };
+  });
+
+  // One shared pointer feeds the slots round-robin, so the photos on screen
+  // are always three consecutive (and so different) entries of the list.
+  let next = slots.length % list.length;
+  let turn = 0;
+  setInterval(() => {
+    const layer = layers[turn];
+    const p = list[next];
+    next = (next + 1) % list.length;
+    turn = (turn + 1) % layers.length;
+    const incoming = layer.showingFront ? layer.back : layer.front;
+    const outgoing = layer.showingFront ? layer.front : layer.back;
+    incoming.onload = () => {
+      incoming.classList.add("active");
+      outgoing.classList.remove("active");
+      layer.showingFront = !layer.showingFront;
+    };
+    setStripImg(incoming, p);
+  }, STAGGER_MS);
+}
+
 // ── Gallery filter ────────────────────────────────────────
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -229,68 +271,31 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
   });
 });
 
-// Images on the page are small thumbnails (images/thumbs/…); the lightbox
-// shows the thumbnail instantly, then swaps in the full-size photo once it
-// has downloaded. A thumbnail's full-size source is in data-full (or the
-// fish card's data-img).
-function thumbFor(src) {
-  return src.replace("images/", "images/thumbs/").replace(/\.\w+$/, ".jpg");
-}
-
 // ── Lightbox ──────────────────────────────────────────────
+// Shows the small version instantly, then swaps in the full-size photo once
+// it has downloaded. Arrows step through every visible photo on the page.
 const lightbox  = document.getElementById("lightbox");
 const lbImg     = document.getElementById("lb-img");
 const lbTitle   = document.getElementById("lb-title");
 const lbDetails = document.getElementById("lb-details");
 
-function getLightboxItems() {
-  const items = [];
+const VIEWABLE = ".card:not(.hidden) .card-img-wrap, .strip-img-wrap, .fly-img-wrap";
 
-  document.querySelectorAll(".card:not(.hidden) .card-img-wrap").forEach(wrap => {
-    const card = wrap.closest(".card");
-    const img  = wrap.querySelector("img");
-    items.push({
-      src:     card.dataset.img || img?.src || "",
-      thumb:   img?.src || "",
-      alt:     img?.alt || "",
-      title:   card.dataset.title || "",
-      details: [card.dataset.size, card.dataset.fly, card.dataset.river, card.dataset.year]
-                 .filter(Boolean).join("  ·  ")
-    });
-  });
-
-  document.querySelectorAll(".strip-img-wrap").forEach(wrap => {
-    const activeImg = wrap.querySelector("img.strip-img.active") || wrap.querySelector("img");
-    items.push({
-      src:     activeImg?.dataset.full || activeImg?.src || "",
-      thumb:   activeImg?.src || "",
-      alt:     activeImg?.alt || "",
-      title:   activeImg?.alt || "",
-      details: ""
-    });
-  });
-
-  document.querySelectorAll(".fly-img-wrap").forEach(wrap => {
-    const card = wrap.closest(".fly-card");
-    const img  = wrap.querySelector("img");
-    items.push({
-      src:     img?.dataset.full || img?.src || "",
-      thumb:   img?.src || "",
-      alt:     img?.alt || "",
-      title:   card.querySelector("h3")?.textContent || "",
-      details: card.querySelector(".fly-target")?.textContent || ""
-    });
-  });
-
-  return items;
+function itemFor(wrap) {
+  if (wrap.classList.contains("strip-img-wrap")) {
+    const img = wrap.querySelector("img.strip-img.active") || wrap.querySelector("img");
+    return img.lightboxItem;
+  }
+  return wrap.lightboxItem;
 }
 
 let currentIndex = 0;
 let currentItems = [];
 
-function openLightbox(index) {
-  currentItems = getLightboxItems();
-  currentIndex = index;
+function openLightbox(wrap) {
+  const wraps = Array.from(document.querySelectorAll(VIEWABLE));
+  currentItems = wraps.map(itemFor);
+  currentIndex = wraps.indexOf(wrap);
   showItem(currentIndex);
   lightbox.style.display = "flex";
   document.body.style.overflow = "hidden";
@@ -318,104 +323,16 @@ function showItem(i) {
   document.getElementById("lb-next").style.visibility = i < currentItems.length - 1 ? "visible" : "hidden";
 }
 
-document.querySelectorAll(".card-img-wrap").forEach(wrap => {
-  const handler = () => {
-    const visible = Array.from(document.querySelectorAll(".card:not(.hidden) .card-img-wrap"));
-    openLightbox(visible.indexOf(wrap));
-  };
-  wrap.addEventListener("click", handler);
-  wrap.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handler(); } });
+// One listener for every photo, including ones added after load.
+document.addEventListener("click", e => {
+  const wrap = e.target.closest(VIEWABLE);
+  if (wrap) openLightbox(wrap);
 });
-
-document.querySelectorAll(".strip-img-wrap").forEach(wrap => {
-  const fishCount  = document.querySelectorAll(".card:not(.hidden) .card-img-wrap").length;
-  const stripWraps = Array.from(document.querySelectorAll(".strip-img-wrap"));
-  const handler = () => openLightbox(fishCount + stripWraps.indexOf(wrap));
-  wrap.addEventListener("click", handler);
-  wrap.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handler(); } });
-});
-
-// ── Photo strip cycling ───────────────────────────────────
-// The strip always shows 3 photos at once. To add more photos to the
-// rotation, just add them here (and drop the file in images/photo_strip/) —
-// nothing else needs to change. Add `pos` (a CSS object-position) to
-// reframe a photo whose subject would otherwise be cropped out.
-const PHOTO_STRIP_IMAGES = [
-  { src: "images/photo_strip/Skagit_swing.jpeg",       alt: "Standing in the Skagit River, swinging a fly" },
-  { src: "images/photo_strip/Skagit_winter.jpeg",      alt: "Walking the riverbank in winter" },
-  { src: "images/photo_strip/Steel_Tail.jpeg",         alt: "Tailing a steelhead" },
-  { src: "images/photo_strip/Flathead_float.jpeg",     alt: "Floating the Flathead, rod rigged" },
-  { src: "images/photo_strip/Skagit_Dolly.jpeg",       alt: "Releasing a Dolly Varden on the Skagit", pos: "center 85%" },
-  { src: "images/photo_strip/Skagit_cast.JPG",         alt: "Swinging flies on the Skagit" },
-  { src: "images/photo_strip/Stonefly_threeway.jpeg",  alt: "A stonefly hatch along the river" },
-  { src: "images/photo_strip/Lincod.jpeg",             alt: "A lingcod, caught offshore" },
-  { src: "images/photo_strip/McCloud_redband.jpeg",    alt: "A McCloud River redband trout", pos: "center 85%" },
-];
-
-(function initPhotoStripCycle() {
-  const slots = Array.from(document.querySelectorAll(".strip-img-wrap"));
-  // Need at least as many photos as slots, or a "no duplicates on screen"
-  // rotation isn't possible.
-  if (slots.length < 2 || PHOTO_STRIP_IMAGES.length < slots.length) return;
-
-  const STAGGER_MS = 10000; // one slot advances to a fresh photo every 10s
-
-  // Give each slot a second stacked <img> layer to crossfade into.
-  const layers = slots.map(slot => {
-    const front = slot.querySelector("img.strip-img");
-    const back  = document.createElement("img");
-    back.className = "strip-img";
-    front.after(back);
-    return { front, back, showingFront: true };
-  });
-
-  // A single shared pointer feeds every slot in round-robin order, so the
-  // photos on screen are always PHOTO_STRIP_IMAGES[n], [n-1], [n-2] (mod
-  // pool length) for whatever n we're at — three consecutive, always-distinct
-  // photos. That's what guarantees no repeat is ever visible at once, even
-  // as the pool grows.
-  let nextPoolIndex = slots.length % PHOTO_STRIP_IMAGES.length;
-  let turn = 0;
-
-  function advanceSlot(slotIndex) {
-    const layer = layers[slotIndex];
-    const photo = PHOTO_STRIP_IMAGES[nextPoolIndex];
-    nextPoolIndex = (nextPoolIndex + 1) % PHOTO_STRIP_IMAGES.length;
-
-    const incoming = layer.showingFront ? layer.back : layer.front;
-    const outgoing = layer.showingFront ? layer.front : layer.back;
-    incoming.onload = () => {
-      incoming.classList.add("active");
-      outgoing.classList.remove("active");
-      layer.showingFront = !layer.showingFront;
-    };
-    incoming.style.objectPosition = photo.pos || "";
-    incoming.dataset.full = photo.src;
-    incoming.src = thumbFor(photo.src);
-    incoming.alt = photo.alt;
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(VIEWABLE)) {
+    e.preventDefault();
+    openLightbox(e.target);
   }
-
-  // setInterval's first tick fires after STAGGER_MS, so the cycle naturally
-  // starts 10s after the page loads.
-  setInterval(() => {
-    advanceSlot(turn);
-    turn = (turn + 1) % slots.length;
-  }, STAGGER_MS);
-})();
-
-// Fly photos are shown whole (object-fit: contain); fill the leftover
-// space with a blurred copy of the same photo instead of flat bars.
-document.querySelectorAll(".fly-img-wrap img").forEach(img => {
-  img.closest(".fly-img-wrap").style.setProperty("--fly-bg", `url("${img.getAttribute("src")}")`);
-});
-
-document.querySelectorAll(".fly-img-wrap").forEach(wrap => {
-  const fishCount  = document.querySelectorAll(".card:not(.hidden) .card-img-wrap").length;
-  const stripCount = document.querySelectorAll(".strip-img-wrap").length;
-  const flyWraps   = Array.from(document.querySelectorAll(".fly-img-wrap"));
-  const handler = () => openLightbox(fishCount + stripCount + flyWraps.indexOf(wrap));
-  wrap.addEventListener("click", handler);
-  wrap.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handler(); } });
 });
 
 document.getElementById("lb-close").addEventListener("click", closeLightbox);
@@ -431,3 +348,15 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight" && currentIndex < currentItems.length - 1) showItem(++currentIndex);
 });
 
+// ── Load ──────────────────────────────────────────────────
+fetch("content.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(c => {
+    renderFish(c.fish || []);
+    renderRiver(c.river || []);
+    renderFlies(c.flies || []);
+  })
+  .catch(err => {
+    console.error("Couldn't load content.json — preview the built site with " +
+                  "`python3 scripts/build.py --serve`, not by opening index.html directly.", err);
+  });
